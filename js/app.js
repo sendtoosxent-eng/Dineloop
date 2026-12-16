@@ -18,7 +18,7 @@ const KEYS={onboarding:'ob',qr:'qr',customers:'crm',loyalty:'loy',campaigns:'cam
 const route=()=>{const p=location.hash.replace(/^#\/?/,'').split('/');return p[0]==='guest'?{guest:true,page:Guest[p[1]]&&p[1]!=='steps'?p[1]:'welcome'}:{guest:false,page:Views[p[0]]&&!['rows','drawer','preview','audience'].includes(p[0])?p[0]:'dashboard'}};
 const go=h=>{location.hash='#/'+h};
 
-const link=()=>`https://dineloop.example/s/${S.venue.slug}?t=${U.qr.table}&c=${{'Join and earn':'join','Holiday dinner referrals':'refer','How was your visit?':'feedback'}[U.qr.campaign]}`;
+const link=()=>`https://dineloop-virid.vercel.app/s/${S.venue.slug}?t=${U.qr.table}&c=${{'Join and earn':'join','Holiday dinner referrals':'refer','How was your visit?':'feedback'}[U.qr.campaign]}`;
 function qrSvg(size){const q=qrcode(0,'H');q.addData(link());q.make();const n=q.getModuleCount(),m=4,t=n+m*2;let d='';
  const finder=(r,c)=>(r<7&&(c<7||c>=n-7))||(r>=n-7&&c<7);
  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c)&&!finder(r,c))d+=`<rect x="${c+m+.04}" y="${r+m+.04}" width=".92" height=".92" rx=".3"/>`;
