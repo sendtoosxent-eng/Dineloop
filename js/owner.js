@@ -33,7 +33,7 @@ return `<div class="onb"><section class="stack"><div class="steps" aria-label="S
 V.dashboard=S=>{const t=S.totals,open=S.feedback.filter(f=>!f.done);
 const loop=[['qr','2,140','Scans','qr'],['users','1,284','Joined','customers'],['star','702','Gave feedback','analytics'],['gift','126','Redeemed','loyalty'],['chart','463','Came back','analytics']];
 return head(`Good afternoon, ${esc(S.owner)}`,`${DL.today}. ${esc(S.venue.name)} is having a steady lunch.`,`<a class="btn line" href="#/onboarding">Run setup again</a><a class="btn primary" href="#/campaigns">${icon('send')} New campaign</a>`)+
-`<div class="stats">${stat('Revenue today',short(t.revenue),'Up 8% on last Wednesday')}${stat('Active guests',t.guests,'In the restaurant now')}${stat('Repeat visit rate',t.repeat+'%','Up 6 points in 30 days')}${stat('Points issued today',t.issued.toLocaleString())}${stat('Google rating',t.rating+' ★',t.reviews+' reviews')}</div>
+`<div class="stats">${stat('Revenue today',short(t.revenue),'Up 8% on last Wednesday')}${stat('Active guests',t.guests,'In the restaurant now')}${stat('Repeat visit rate',t.repeat+'%','Up 6 points in 30 days')}${stat('Points issued today',t.issued.toLocaleString())}${stat('Google rating',t.rating+' / 5',t.reviews+' reviews')}</div>
 <div class="grid" style="margin-top:18px">
 <section class="card ink c12"><div class="row between"><h2>Your guest loop, last 30 days</h2><a class="btn sm line" style="color:var(--ink)" href="#/analytics">Open analytics</a></div>
 <div class="loop">${loop.map(l=>`<button data-act="go" data-v="${l[3]}"><span class="node">${icon(l[0])}</span><b class="num">${l[1]}</b><span>${l[2]}</span></button>`).join('')}</div><p class="loopnote muted">Guests who come back scan again, and the loop restarts.</p></section>
