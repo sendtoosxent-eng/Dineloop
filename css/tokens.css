@@ -1,0 +1,16 @@
+/* DineLoop design tokens */
+:root{
+  --ink:#17141F; --ink-2:#242030; --ink-3:#353043;
+  --ivory:#F7F3EA; --ivory-2:#EFE9DC; --paper:#FFFDF8;
+  --violet:#6A35FF; --violet-2:#8B63FF; --violet-ink:#4B1FD1; --violet-wash:#EDE7FF;
+  --saffron:#E9A23B; --saffron-wash:#FBEFD8;
+  --green:#1F7A55; --green-wash:#E0F1E7;
+  --red:#B5403A; --red-wash:#F9E4E1;
+  --text:#17141F; --muted:#6A6475; --line:#E4DDCD; --line-dark:#3A3548;
+  --brand:#A8432A; /* restaurant colour, set in onboarding. Guest screens only */
+  --display:'Fraunces',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+  --r-s:8px; --r-m:14px; --r-l:22px;
+  --shadow:0 1px 2px rgba(23,20,31,.05),0 12px 32px -18px rgba(23,20,31,.22);
+  --shadow-pop:0 30px 70px -20px rgba(23,20,31,.45);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
