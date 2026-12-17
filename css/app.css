@@ -179,7 +179,7 @@ tbody tr.click{cursor:pointer} tbody tr.click:hover,tbody tr.click:focus-visible
   .g-hero,.g-body{width:100%;max-width:100%;min-width:0}
   .stage>.guest-tabbar{display:none}
   .top .logo span{display:none}
-  .g-hero{padding:26px 18px 24px;border-radius:0 0 26px 26px}.g-hero h1{font-size:26px;line-height:1.14;margin-top:18px;max-width:14ch}.g-hero p{font-size:13px;max-width:30ch;margin-top:7px}.g-body{padding:18px 16px 24px;gap:16px}.g-body .lift{margin-top:-34px}.card{border-radius:18px}
+  .g-hero{padding:36px 18px 24px;border-radius:0 0 26px 26px}.g-hero h1{font-size:26px;line-height:1.14;margin-top:18px;max-width:14ch}.g-hero p{font-size:13px;max-width:30ch;margin-top:7px}.g-body{padding:18px 16px 24px;gap:16px}.g-body .lift{margin-top:-34px}.card{border-radius:18px}
   .menu-tabs{margin:0 -2px;padding:3px 2px 7px;gap:7px}.menu-tabs button{padding:9px 13px;background:rgba(255,255,255,.82)}.menu-group{gap:0}.menu-group .eyebrow{padding-top:6px;margin-bottom:2px}.menu-item{padding:14px 0;gap:8px}.menu-item span{min-width:0}.menu-item b{font-size:14px}.menu-item small{max-width:205px;font-size:12px;line-height:1.35}.menu-item strong{font-size:12px;color:var(--brand)}
   .guest-tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:static;width:100%;margin:0;background:var(--ink);padding:8px 5px calc(8px + env(safe-area-inset-bottom));box-shadow:none;border-radius:0;border-top:1px solid rgba(255,255,255,.08)}
   .guest-tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#aaa2bb;text-decoration:none;font-size:10px;font-weight:800;padding:5px 2px;border-radius:10px}
@@ -253,7 +253,7 @@ h3{font-size:18px;line-height:1.45}
 .stage>nav a[aria-current]{background:var(--violet);color:#fff}
 .phone{background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 32px rgba(23,20,31,.12);padding:8px;border-radius:42px}
 .screen{border-radius:34px}
-.g-hero{padding:32px 24px 28px;border-radius:0}
+.g-hero{padding:44px 24px 28px;border-radius:0}
 .g-hero h1{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.2}
 .venue-location{display:block;margin-top:2px;color:rgba(255,255,255,.76);font-size:11px}.hero-table-context{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:4px}.hero-table-context .eyebrow{color:rgba(255,255,255,.72)}.hero-table-context b{display:block;margin-top:3px;font-size:17px}.hero-table-context small{display:block;margin-top:3px;color:rgba(255,255,255,.78);font-size:12px;line-height:1.4;max-width:28ch}
 .g-body{padding:24px 20px 28px}
