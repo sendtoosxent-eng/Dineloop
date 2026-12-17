@@ -11,7 +11,7 @@
 <title>DineLoop prototype</title>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/app.css?v=14">
+  <link rel="stylesheet" href="css/app.css?v=15">
 </head>
 <body>
 <div id="app"></div>
@@ -19,8 +19,8 @@
 <script src="js/data.js?v=5"></script>
 <script src="js/ui.js?v=5"></script>
 <script src="js/owner.js?v=5"></script>
-<script src="js/guest.js?v=9"></script>
-<script src="js/app.js?v=11"></script>
+<script src="js/guest.js?v=11"></script>
+<script src="js/app.js?v=12"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=4').then(reg=>{reg.update();reg.addEventListener('updatefound',()=>{const worker=reg.installing;if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)window.location.reload()})})}).catch(()=>{});</script>
 </body>
 </html>

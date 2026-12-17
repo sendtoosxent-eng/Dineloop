@@ -1,5 +1,5 @@
-const CACHE='dineloop-v6';
-const CORE=['./','./index.html','./manifest.webmanifest','./css/app.css?v=14','./css/tokens.css','./css/fonts.css','./js/data.js?v=5','./js/ui.js?v=5','./js/owner.js?v=5','./js/guest.js?v=9','./js/app.js?v=11','./vendor/qrcode.js?v=5','./assets/dineloop-icon.svg'];
+const CACHE='dineloop-v10';
+const CORE=['./','./index.html','./manifest.webmanifest','./css/app.css?v=15','./css/tokens.css','./css/fonts.css','./js/data.js?v=5','./js/ui.js?v=5','./js/owner.js?v=5','./js/guest.js?v=11','./js/app.js?v=12','./vendor/qrcode.js?v=5','./assets/dineloop-icon.svg','./assets/menu/ember-chicken.jpg','./assets/menu/lake-victoria-fish.jpg','./assets/menu/market-vegetables.jpg','./assets/menu/passion-fruit-cheesecake.jpg','./assets/menu/hibiscus-cooler.jpg','./assets/menu/ginger-spritz.jpg','./assets/menu/short-rib.jpg','./assets/carousel/restaurant.jpg','./assets/carousel/dish.jpg','./assets/carousel/offer.jpg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;event.respondWith(fetch(event.request).then(response=>{const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));return response}).catch(()=>caches.match(event.request).then(cached=>cached||caches.match('./index.html'))))});

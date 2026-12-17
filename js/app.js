@@ -9,6 +9,7 @@ S.venue.menu=S.venue.menu||[];
 if(!S.venue.menu.length)S.venue.menu=[{name:'Drinks',items:[['Hibiscus cooler','Roselle, lime, ginger','UGX 12,000'],['Ginger spritz','Fresh ginger, lime, soda','UGX 18,000']]},{name:'Continental',items:[['Lake Victoria fish','Coconut, greens, roasted plantain','UGX 62,000'],['Market vegetables','Charred greens, peanut dressing','UGX 36,000']]},{name:'Charcoal',items:[['Ember chicken','Smoked paprika, lemon, house slaw','UGX 48,000'],['Short rib for two','Coffee rub, greens, jus','UGX 96,000']]},{name:'Desserts',items:[['Passion fruit cheesecake','Vanilla cream, toasted seeds','UGX 28,000']]}];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let installPrompt=null;
+let installPopupShown=false;
 const installed=()=>window.matchMedia?.('(display-mode: standalone)').matches||window.navigator.standalone===true||document.referrer.startsWith('android-app://');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;render()});
 window.addEventListener('appinstalled',()=>{installPrompt=null;render();toast('DineLoop installed on your device')});
@@ -33,8 +34,7 @@ function render(){
  const r=route(),key=(r.guest?'g/':'')+r.page,changed=key!==lastRoute;lastRoute=key;
  const scr=document.querySelector('.screen')?.scrollTop||0,y=scrollY,focus=document.activeElement?.dataset;const fk=!changed&&focus?.act?[focus.act,focus.v]:null;
  document.documentElement.style.setProperty('--brand',S.venue.color);
- const top=`<header class="top"><a class="logo" href="#/dashboard">${UI.logo}<span>DineLoop</span></a><span class="top-label">${r.guest?'Guest experience':'Restaurant admin'}</span></header>`;
- const installCta=()=>installed()?'':`<div class="install-body"><span class="install-body-icon">${icon('down')}</span><span class="grow"><b>Keep DineLoop close</b><small>Install the app for quicker access at the table.</small></span><button class="btn primary sm" data-act="installApp">Install</button></div>`;
+ const installCta=()=>'';
  let body;
  if(r.guest){body=`<main class="stage"><nav aria-label="Guest screens"><h2 style="margin-bottom:6px">Guest journey</h2><p class="muted small" style="margin-bottom:14px">What a guest sees after scanning at the table.</p>${Guest.steps.map(s=>`<a href="#/guest/${s[0]}" ${s[0]===r.page?'aria-current="page"':''}>${s[1]}</a>`).join('')}<button class="btn line sm" style="margin-top:14px" data-act="restart">Start as a new guest</button><a class="btn line sm" style="margin-top:8px" href="#/guest/member">Preview returning member</a></nav><div class="phone"><div class="screen">${installCta()}${Guest[r.page](S,r.page==='join'?U:r.page==='refer'?U.ref:U)}</div></div></main>`}
  else if(r.page==='onboarding'){body=Views.onboarding(S,U.ob)}
@@ -42,9 +42,10 @@ function render(){
   const pending=S.serviceRequests.filter(x=>x.status==='pending');
   body=`<div class="shell"><nav class="side" aria-label="Main">${NAV.map(n=>`<a href="#/${n[0]}" ${cur(n[0])}>${icon(n[2])}${n[1]}</a>`).join('')}<div class="venue">${mark(S.venue)}<div class="grow"><b style="color:#fff">${esc(S.venue.name)}</b><div class="small">${esc(S.venue.area)}</div></div></div></nav><main class="main">${installCta()}${pending.length?`<div class="admin-alert">${icon('users')} <span><b>${pending.length} table service request${pending.length>1?'s':''}</b><small>Guests are waiting for assistance.</small></span><button class="btn sm dark" data-act="resolveRequest" data-v="${pending[0].id}">Mark handled</button></div>`:''}${Views[r.page](S,U[KEYS[r.page]])}</main></div>
   <nav class="tabbar" aria-label="Main">${NAV.slice(0,4).map(n=>`<a href="#/${n[0]}" ${cur(n[0])}>${icon(n[2])}${n[1]}</a>`).join('')}<button data-act="more" ${NAV.slice(4).some(n=>n[0]===r.page)?'aria-current="page"':''}>${icon('more')}More</button></nav>`}
- document.getElementById('app').innerHTML=top+body;
+ document.getElementById('app').innerHTML=body;
  if(changed){close();window.scrollTo(0,0)}else{window.scrollTo(0,y);const s=document.querySelector('.screen');if(s)s.scrollTo(0,scr);if(fk)document.querySelector(`[data-act="${fk[0]}"]${fk[1]?`[data-v="${CSS.escape(fk[1])}"]`:''}`)?.focus({preventScroll:true})}
  document.documentElement.scrollLeft=0;document.body.scrollLeft=0;document.querySelector('.stage')?.scrollTo(0,0);document.querySelector('.phone')?.scrollTo(0,0);
+ if(!installed()&&!installPopupShown){installPopupShown=true;setTimeout(()=>open(`<div class="install-modal"><span class="install-modal-icon">${icon('down')}</span><h2>Keep DineLoop close</h2><p class="muted">Install the app for quicker access to menus, rewards, and table service.</p><button class="btn primary block" data-act="installApp">Install app</button><button class="install-later" data-act="close">Not now</button></div>`),0)}
 }
 const update=()=>{save();render()};
 const log=(c,t)=>S.activity.unshift([c,t,'Just now']);
@@ -52,7 +53,7 @@ const log=(c,t)=>S.activity.unshift([c,t,'Just now']);
 const A={
  mode:v=>go(v==='guest'?'guest/welcome':'dashboard'), go:v=>go(v), close:()=>close(),
  guestSlide:v=>{window.guestSlide=+v;render()},
- installApp:async()=>{if(!installPrompt)return toast('Use your browser menu and choose “Install DineLoop” or “Add to Home Screen”');installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;render()},
+ installApp:async()=>{if(!installPrompt){close();return toast('Use your browser menu and choose “Install DineLoop” or “Add to Home Screen”')}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;close();render()},
  more:()=>open(`<h2>More</h2><div class="stack" style="margin-top:14px">${NAV.slice(4).map(n=>`<a class="btn line" href="#/${n[0]}" data-act="close">${icon(n[2])}${n[1]}</a>`).join('')}</div>`),
  color:v=>{S.venue.color=v;update()},
  obback:()=>{U.ob.step--;render()},
@@ -140,6 +141,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
    Object.assign(S.guest,{first,joined:true,returning:false,points:+S.venue.welcome});S.totals.issued+=+S.venue.welcome;S.totals.guests++;log('v',`${d.name.trim()} joined from table ${U.qr.table}`);save();go('guest/joined')})}});
 window.App={link,qrSvg};
 addEventListener('hashchange',render);
+setInterval(()=>{const r=route();if(r.guest&&r.page==='welcome'&&!document.querySelector('.scrim')){window.guestSlide=((window.guestSlide||0)+1)%3;render()}},3000);
 if(!location.hash)history.replaceState(null,'','#/dashboard');
 render();
 })();
