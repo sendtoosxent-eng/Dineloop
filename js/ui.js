@@ -1,7 +1,7 @@
 /* Reusable components. Every component is a function that returns an HTML string. */
 (function(){
 const paths={
- home:'M3 11l9-8 9 8M5 10v10h14V10', menu:'M4 6h16M4 12h16M4 18h16', user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0', users:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0-8 0 4 4 0 0 0 0 8M22 20v-2a4 4 0 0 0-3-3.900M16 2.100a4 4 0 0 1 0 7.800',
+ home:'M3 11l9-8 9 8M5 10v10h14V10', menu:'M4 6h16M4 12h16M4 18h16', dish:'M3 12h18M5 12a7 7 0 0 1 14 0M4 16h16M7 20h10', user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0', users:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0-8 0 4 4 0 0 0 0 8M22 20v-2a4 4 0 0 0-3-3.900M16 2.100a4 4 0 0 1 0 7.800',
  gift:'M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7H8a2.500 2.500 0 1 1 4-3 2.500 2.500 0 1 1 4 3z', send:'M22 2L11 13M22 2l-7 20-4-9-9-4z',
  qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v.100M21 18v3h-3M14 21h.100', chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',
  gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M12 2v3M12 19v3M4.900 4.900L7 7M17 17l2.100 2.100M2 12h3M19 12h3M4.900 19.100L7 17M17 7l2.100-2.100',

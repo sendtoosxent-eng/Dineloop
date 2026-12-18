@@ -6,7 +6,12 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=S||DL.seed();
 S.serviceRequests=S.serviceRequests||[];
 S.venue.menu=S.venue.menu||[];
-if(!S.venue.menu.length)S.venue.menu=[{name:'Drinks',items:[['Hibiscus cooler','Roselle, lime, ginger','UGX 12,000'],['Ginger spritz','Fresh ginger, lime, soda','UGX 18,000']]},{name:'Continental',items:[['Lake Victoria fish','Coconut, greens, roasted plantain','UGX 62,000'],['Market vegetables','Charred greens, peanut dressing','UGX 36,000']]},{name:'Charcoal',items:[['Ember chicken','Smoked paprika, lemon, house slaw','UGX 48,000'],['Short rib for two','Coffee rub, greens, jus','UGX 96,000']]},{name:'Desserts',items:[['Passion fruit cheesecake','Vanilla cream, toasted seeds','UGX 28,000']]}];
+const defaultWelcomeBanners=['assets/carousel/welcome-promo-1.jpg','assets/carousel/welcome-promo-2.jpg','assets/carousel/offer.jpg'];
+const savedWelcomeBanners=Array.isArray(S.venue.welcomeBanners)?S.venue.welcomeBanners:[];
+S.venue.welcomeBanners=[savedWelcomeBanners[0]||S.venue.welcomeBanner||defaultWelcomeBanners[0],savedWelcomeBanners[1]||defaultWelcomeBanners[1],savedWelcomeBanners[2]||defaultWelcomeBanners[2]];
+if(!S.venue.menu.length)S.venue.menu=[{name:'Drinks',items:[['Hibiscus cooler','Roselle, lime, ginger','UGX 12,000','assets/menu/hibiscus-cooler-user.jpg'],['Ginger spritz','Fresh ginger, lime, soda','UGX 18,000','assets/menu/ginger-spritz-user.jpg']]},{name:'Continental',items:[['Lake Victoria fish','Coconut, greens, roasted plantain','UGX 62,000','assets/menu/lake-victoria-fish-user.jpg'],['Market vegetables','Charred greens, peanut dressing','UGX 36,000','assets/menu/market-vegetables-user.jpg']]},{name:'Charcoal',items:[['Ember chicken','Smoked paprika, lemon, house slaw','UGX 48,000','assets/menu/ember-chicken-user.jpg'],['Short rib for two','Coffee rub, greens, jus','UGX 96,000','assets/menu/short-rib-user.jpg']]},{name:'Desserts',items:[['Passion fruit cheesecake','Vanilla cream, toasted seeds','UGX 28,000','assets/menu/passion-fruit-cheesecake-user.jpg']]}];
+const menuAssetByName={'Hibiscus cooler':'assets/menu/hibiscus-cooler-user.jpg','Ginger spritz':'assets/menu/ginger-spritz-user.jpg','Lake Victoria fish':'assets/menu/lake-victoria-fish-user.jpg','Market vegetables':'assets/menu/market-vegetables-user.jpg','Ember chicken':'assets/menu/ember-chicken-user.jpg','Short rib for two':'assets/menu/short-rib-user.jpg','Passion fruit cheesecake':'assets/menu/passion-fruit-cheesecake-user.jpg'};
+S.venue.menu.forEach(c=>(c.items||[]).forEach(item=>{if(!item[3]&&menuAssetByName[item[0]])item[3]=menuAssetByName[item[0]]}));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let installPrompt=null;
 let installPopupShown=false;
@@ -52,7 +57,7 @@ const log=(c,t)=>S.activity.unshift([c,t,'Just now']);
 
 const A={
  mode:v=>go(v==='guest'?'guest/welcome':'dashboard'), go:v=>go(v), close:()=>close(),
- guestSlide:v=>{window.guestSlide=+v;render()},
+ guestSlide:v=>{window.guestSlide=+v;render()}, welcomeBannerSlide:v=>{window.welcomeBannerSlide=+v;render()},
  installApp:async()=>{if(!installPrompt){close();return toast('Use your browser menu and choose “Install DineLoop” or “Add to Home Screen”')}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;close();render()},
  more:()=>open(`<h2>More</h2><div class="stack" style="margin-top:14px">${NAV.slice(4).map(n=>`<a class="btn line" href="#/${n[0]}" data-act="close">${icon(n[2])}${n[1]}</a>`).join('')}</div>`),
  color:v=>{S.venue.color=v;update()},
@@ -72,6 +77,7 @@ const A={
  resolveRequest:v=>{const r=S.serviceRequests.find(x=>x.id===+v);if(r){r.status='done';r.when='Just now';log('g',`Table ${r.table} request handled`);update();toast(`Table ${r.table} marked as handled`)}},
  menuCat:v=>{U.menu.cat=v;render()},
  addMenuCategory:()=>open(`<h2>Add menu category</h2><form id="menu-category" class="stack" style="margin-top:14px"><label class="field">Category name<input name="n" required maxlength="30" placeholder="Breakfast"></label><button class="btn primary">Create category</button></form>`),
+ addMenuItem:v=>open(`<h2>Add item to ${esc(v)}</h2><form id="menu-item" class="stack" style="margin-top:14px"><input type="hidden" name="category" value="${esc(v)}"><label class="field">Food or drink name<input name="n" required maxlength="60" placeholder="Ember chicken"></label><label class="field">Description<textarea name="d" rows="3" required maxlength="140" placeholder="Smoked paprika, lemon, house slaw"></textarea></label><label class="field">Price<input name="p" required maxlength="30" placeholder="UGX 48,000"></label><label class="field">Image (optional)<input name="image" type="file" accept="image/png,image/jpeg,image/webp"><span class="muted small">Use a clear food or drink photo up to 10 MB.</span></label><button class="btn primary">Add to menu</button></form>`),
  seg:v=>{U.crm.seg=v;render()}, sort:v=>{U.crm.sort=v;render()}, clear:()=>{U.crm=blank().crm;render()},
  cust:v=>open(Views.drawer(S.customers.find(c=>c.id===+v)),true),
  msg:v=>{close();Object.assign(U.camp,{seg:v});A.cseg(v,null,true);go('campaigns')},
@@ -121,14 +127,15 @@ document.addEventListener('input',e=>{const el=e.target;
  if(el.hasAttribute('data-search')){U.crm.q=el.value;document.getElementById('rows').innerHTML=Views.rows(S,U.crm);return}
  if(!el.dataset.bind)return;bind(el);
  if(el.dataset.bind.startsWith('camp.')&&document.getElementById('preview')){document.getElementById('preview').innerHTML=Views.preview(S,U.camp);const b=document.querySelector('[data-act=send]');if(b)b.disabled=!(U.camp.text.trim()&&Views.audience(S,U.camp.seg).length&&S.integrations[U.camp.channel.toLowerCase()])}
- if(el.dataset.bind==='venue.name'){const n=document.getElementById('pv-name');if(n)n.textContent=el.value}});
+ if(el.dataset.bind==='venue.name'){const n=document.getElementById('pv-name');if(n)n.textContent=el.value}if(el.dataset.bind==='venue.color')document.documentElement.style.setProperty('--brand',el.value)});
 document.addEventListener('change',e=>{const el=e.target;
- if(el.dataset.file){const f=el.files[0];if(!f)return;if(!f.type.startsWith('image/')||f.size>1e6)return toast('Choose a PNG or JPG under 1 MB');const rd=new FileReader();rd.onload=()=>{S.venue.logo=rd.result;update();toast('Logo added')};rd.readAsDataURL(f);return}
+ if(el.dataset.file){const f=el.files[0],key=el.dataset.file,banner=key.match(/^welcomeBanner([0-2])$/),limit=banner?10e6:1e6;if(!f)return;if(!f.type.startsWith('image/')||f.size>limit)return toast(banner?'Choose an image up to 10 MB':'Choose a PNG or JPG under 1 MB');const rd=new FileReader();rd.onload=()=>{if(banner)S.venue.welcomeBanners[+banner[1]]=rd.result;else S.venue[key]=rd.result;update();toast(banner?'Welcome carousel image updated':'Logo added')};rd.readAsDataURL(f);return}
  if(el.matches('select[data-bind]')){bind(el);render()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='reward'){const n=f.n.value.trim(),p=+f.p.value;if(!n||p<1)return;S.rewards.push({id:'r'+Date.now(),name:n,pts:p,active:true,used:0});S.rewards.sort((a,b)=>a.pts-b.pts);close();update();toast('Reward added')}
  if(f.id==='invite'){S.team.push([f.n.value,f.e.value,f.r.value]);close();update();toast('Invite sent (simulated)')}
  if(f.id==='menu-category'){const n=f.n.value.trim();if(!n)return;const exists=S.venue.menu.some(c=>c.name.toLowerCase()===n.toLowerCase());if(exists)return toast('That category already exists');S.venue.menu.push({name:n,items:[]});close();update();toast(`${n} category created`)}
+ if(f.id==='menu-item'){const category=f.category.value,n=f.n.value.trim(),d=f.d.value.trim(),p=f.p.value.trim(),file=f.image.files[0];if(!n||!d||!p)return;const add=image=>{const cat=S.venue.menu.find(c=>c.name===category);if(!cat)return toast('That menu category no longer exists');cat.items.push([n,d,p,image||'']);close();update();toast(`${n} added to ${category}`)};if(file){if(!file.type.startsWith('image/')||file.size>10e6)return toast('Choose a PNG, JPG, or WebP up to 10 MB');const rd=new FileReader();rd.onload=()=>add(rd.result);rd.readAsDataURL(file)}else add('')}
  if(f.id==='join'){const d=U.form,er={};
   if(d.name.trim().length<2)er.name='Enter your name';if(!/^\S+@\S+\.\S+$/.test(d.email))er.email='Enter an email like name@example.com';
   if(d.phone.replace(/\D/g,'').length<9)er.phone='Enter a phone number with at least 9 digits';if(!d.terms)er.terms='Tick this box to join';
@@ -141,7 +148,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
    Object.assign(S.guest,{first,joined:true,returning:false,points:+S.venue.welcome});S.totals.issued+=+S.venue.welcome;S.totals.guests++;log('v',`${d.name.trim()} joined from table ${U.qr.table}`);save();go('guest/joined')})}});
 window.App={link,qrSvg};
 addEventListener('hashchange',render);
-setInterval(()=>{const r=route();if(r.guest&&r.page==='welcome'&&!document.querySelector('.scrim')){window.guestSlide=((window.guestSlide||0)+1)%3;render()}},3000);
+setInterval(()=>{const r=route();if(r.guest&&r.page==='welcome'&&!document.querySelector('.scrim')){window.welcomeBannerSlide=((window.welcomeBannerSlide||0)+1)%3;render()}},3000);
 if(!location.hash)history.replaceState(null,'','#/dashboard');
 render();
 })();
